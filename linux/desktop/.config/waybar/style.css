@@ -44,14 +44,11 @@ window#waybar {
   font-weight: 600;
 }
 
-#workspaces button.active {
-  background-color: @accent;
-  color: @background;
-}
-
+#workspaces button.active,
 #workspaces button.focused {
-  background-color: @accent;
-  color: @background;
+  padding-bottom: 0;
+  background-color: @surface0;
+  border-bottom: 4px solid @accent;
 }
 
 #memory,
