@@ -1,0 +1,228 @@
+@import "./macchiato.css";
+
+/* Catppuccin Macchiato */
+@define-color background @base;
+@define-color foreground @text;
+@define-color accent @mauve;
+
+* {
+  border: none;
+  padding: 0px;
+  font-family: "Fira Code Nerd Font";
+  transition: background-color .3s ease-out;
+  font-size: 12pt;
+}
+
+window#waybar {
+  background-color: transparent;
+}
+
+#waybar > box {
+  margin: 8px;
+  margin-bottom: 0;
+  min-height: 32px;
+  background-color: @background;
+  transition-property: background-color;
+  transition-duration: .5s;
+}
+
+.modules-right {
+  margin-right: 4px;
+}
+
+#workspaces {
+  margin: 0px;
+  transition: 0.1s ease-in-out;
+  padding: 0px;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 4px 9px;
+  color: @foreground;
+  opacity: 1;
+  font-weight: 600;
+}
+
+#workspaces button.active {
+  background-color: @accent;
+  color: @background;
+}
+
+#workspaces button.focused {
+  background-color: @accent;
+  color: @background;
+}
+
+#memory,
+#mpris,
+#custom-expand-icon,
+#tray,
+#cpu,
+#custom-clock,
+#battery,
+#backlight,
+#network,
+#bluetooth,
+#pulseaudio,
+#power-profiles-daemon,
+#power-profiles-daemon.performance,
+#power-profiles-daemon.balanced,
+#power-profiles-daemon.power-saver,
+#idle_inhibitor,
+#custom-idle-indicator,
+#custom-mako,
+#custom-updatespacman,
+#custom-screenrecording-indicator,
+#custom-update {
+  color: @foreground;
+  min-width: 12px;
+  padding: 0 4px;
+  margin: 1px 3px;
+  opacity: 1;
+}
+
+#custom-update {
+  opacity: 1;
+}
+
+#custom-updatespacman {
+  opacity: 1;
+}
+
+#tray {
+  opacity: 1;
+  padding-top: 2px;
+}
+
+#idle_inhibitor.activated {
+  opacity: 1;
+}
+
+#network {
+  margin-left: 0;
+}
+
+#custom-separator7,
+#custom-separator6,
+#custom-separator5,
+#custom-separator4,
+#custom-separator3,
+#custom-separator2,
+#custom-separator {
+  color: @surface2;
+}
+
+tooltip {
+  padding: 4px;
+  background: @base;
+  font-size: 10px;
+  border: 2px solid @surface0;
+  border-radius: 0px;
+}
+
+tooltip label {
+  color: @subtext1;
+  font-weight: normal;
+}
+
+#custom-idle-indicator,
+#custom-notification-silencing-indicator {
+  min-width: 12px;
+  margin-left: 0;
+  margin-right: 0;
+  font-size: 12px;
+  padding-bottom: 0px;
+}
+
+#custom-idle-indicator.active,
+#custom-notification-silencing-indicator.active {
+  color: @red;
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+#custom-voxtype {
+  min-width: 12px;
+  margin: 0 0 0 2.5px;
+}
+
+#custom-voxtype.recording {
+  color: @red;
+}
+
+/* Screen recording animation */
+
+#custom-screenrecording-indicator {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  color: transparent;
+}
+
+#custom-screenrecording-indicator.active {
+  color: @red;
+  animation-name: blink-recording;
+  animation-duration: 0.5s;
+}
+
+@keyframes blink-recording {
+  to {
+    color: @background;
+  }
+}
+
+@keyframes blink-inhibitor {
+  to {
+    color: @background;
+  }
+}
+
+/* MPRIS */
+
+#mpris {
+  opacity: 1;
+  color: @foreground;
+}
+
+/* Battery */
+
+#battery.warning {
+  color: @peach;
+}
+
+@keyframes blink2 {
+  to {
+    background-color: transparent;
+    color: @red;
+  }
+}
+
+#battery.critical:not(.charging) {
+  background-color: transparent;
+  color: @red;
+  animation-name: blink2;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Resource warnings */
+
+#pulseaudio.warning,
+#memory.warning,
+#cpu.warning {
+  color: @yellow;
+  background-color: @background;
+}
+
+#pulseaudio.critical,
+#memory.critical,
+#cpu.critical {
+  color: @red;
+  background-color: @background;
+}

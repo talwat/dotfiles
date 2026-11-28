@@ -1,0 +1,265 @@
+spawn-at-startup "swaybg" "-i" "/home/tal/.local/share/backgrounds/wallpapers/images/DSCF1865.png" "-m" "fill" "-o" "*"
+
+input {
+    focus-follows-mouse
+
+    keyboard {
+        xkb {
+            layout "us,es"
+            options "caps:swapescape,grp:alt_shift_toggle"
+        }
+    }
+
+    mod-key "Super"
+}
+
+output "DP-2" {
+    mode "1920x1080@144"
+    position x=0 y=0
+}
+
+output "DP-1" {
+    mode "2560x1070@74.991"
+    position x=1920 y=0
+}
+
+layout {
+    gaps 8
+
+    center-focused-column "never"
+
+    default-column-width { proportion 0.5; }
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        off
+        width 2
+
+        active-color "#c6a0f6"
+        inactive-color "#363a4f"
+        urgent-color "#ed8796"
+    }
+
+    border {
+        on
+        width 2
+
+        active-color "#c6a0f6"
+        inactive-color "#363a4f"
+        urgent-color "#ed8796"
+    }
+
+    shadow {
+        off
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#181926cc"
+        inactive-color "#18192680"
+    }
+
+    // Tab indicators
+    tab-indicator {
+        on
+        hide-when-single-tab
+        place-within-column
+        gap 6
+        width 5
+        length total-proportion=0.8
+        position "left"
+        gaps-between-tabs 3
+        corner-radius 6
+
+        active-color "#c6a0f6"
+        inactive-color "#494d64"
+        urgent-color "#ed8796"
+    }
+
+    // Window insertion preview
+    insert-hint {
+        on
+        color "#c6a0f680"
+    }
+
+    background-color "#24273a"   // Base
+}
+
+overview {
+    backdrop-color "#181926"
+
+    workspace-shadow {
+        on
+        softness 40
+        spread 12
+        offset x=0 y=12
+        color "#181926cc"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 0
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="satty"
+    open-floating true
+    
+
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+screenshot-path "~/Pictures/Screenshots/Screenshot %Y-%m-%d %H-%M-%S.png"
+
+binds {
+    // Applications
+    Mod+Return hotkey-overlay-title="Terminal" {
+        spawn "alacritty";
+    }
+
+    Mod+B hotkey-overlay-title="Browser" {
+        spawn "firefox";
+    }
+
+    Mod+D hotkey-overlay-title="Application launcher" {
+        spawn "fuzzel";
+    }
+
+    Mod+Shift+Slash hotkey-overlay-title="Hotkey help" {
+        show-hotkey-overlay;
+    }
+
+    Mod+Shift+Q repeat=false {
+        close-window;
+    }
+
+    Mod+Shift+E {
+        quit;
+    }
+
+    // Reload Niri configuration
+    Mod+Shift+R {
+        spawn-sh "niri msg action load-config-file";
+    }
+
+    // Window Focus
+    Mod+H { focus-column-or-monitor-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+L { focus-column-or-monitor-right; }
+    
+    // Move Windows
+    Mod+Shift+H { move-column-left-or-to-monitor-left; }
+    Mod+Shift+J { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K { move-window-up-or-to-workspace-up; }
+    Mod+Shift+L { move-column-right-or-to-monitor-right; }
+
+    // Consume/Expel
+    Mod+Alt+H { consume-or-expel-window-left; }
+    Mod+Alt+L { consume-or-expel-window-right; }
+
+    // Monitors
+    Mod+Ctrl+H { focus-monitor-left; }
+    Mod+Ctrl+L { focus-monitor-right; }
+
+    Mod+Ctrl+Shift+H { move-column-to-monitor-left; }
+    Mod+Ctrl+Shift+L { move-column-to-monitor-right; }
+
+    // Workspaces
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    // Move columns to workspaces
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
+
+    // Previous/next workspace
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+
+    Mod+Ctrl+U { move-column-to-workspace-down; }
+    Mod+Ctrl+I { move-column-to-workspace-up; }
+
+    // Layout
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+M { maximize-window-to-edges; }
+
+    Mod+C { center-column; }
+
+    // Floating toggle
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    // Tabbed columns
+    Mod+W { toggle-column-tabbed-display; }
+
+    // Stack/merge windows into columns
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    // Column sizing
+    Mod+R { switch-preset-column-width; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    // Window height
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    Mod+Shift+S {
+        spawn-sh "$HOME/.local/bin/screenshot";
+    }
+
+    XF86AudioMute allow-when-locked=true {
+        spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle";
+    }
+
+    XF86AudioMicMute allow-when-locked=true {
+        spawn-sh "pactl set-source-mute @DEFAULT_SOURCE@ toggle";
+    }
+
+    Mod+Space {
+        toggle-overview;
+    }
+
+    Mod+Escape allow-inhibiting=false {
+        toggle-keyboard-shortcuts-inhibit;
+    }
+}

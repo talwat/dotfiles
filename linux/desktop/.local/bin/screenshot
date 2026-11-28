@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Screenshot directory
+DIR="$HOME/Pictures/Screenshots"
+mkdir -p "$DIR"
+
+# Timestamped filename
+FILE="$DIR/Screenshot $(date '+%Y-%m-%d %H-%M-%S').png"
+
+# Select screen region
+REGION=$(slurp) || exit 0
+
+# Capture screenshot
+grim -g "$REGION" "$FILE"
+
+# Copy screenshot to clipboard
+wl-copy < "$FILE"
+
+# Open in Satty
+satty --filename "$FILE" --output-filename "$FILE"

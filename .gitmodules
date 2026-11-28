@@ -1,0 +1,6 @@
+[submodule "linux/desktop/.local/share/backgrounds/wallpapers"]
+	path = linux/desktop/.local/share/backgrounds/wallpapers
+	url = git@talwat-github:talwat/wallpapers.git
+[submodule "linux/desktop/.config/nvim"]
+	path = linux/desktop/.config/nvim
+	url = git@talwat-github:talwat/vim.git

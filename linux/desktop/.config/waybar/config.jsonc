@@ -1,0 +1,229 @@
+{
+  "exclusive": true,
+  "reload_style_on_change": true,
+  "position": "top",
+  "margin-top": 0,
+  "spacing": 0,
+  "height": 0,
+  "margin-bottom": 0,
+  "modules-left": [
+    "sway/workspaces",
+    "niri/workspaces",
+    //"custom/separator",
+    "mpris"
+    //"custom/separator6"
+  ],
+  "modules-center": ["custom/separator", "custom/clock", "custom/separator2"],
+  "modules-right": [
+    "custom/separator",
+    //"bluetooth",
+    //"custom/separator3",
+    //"backlight",
+    //"custom/separator4",
+    //"battery",
+    //"custom/separator4",
+    //"power-profiles-daemon",
+    //"custom/separator3",
+    "tray",
+    "custom/separator3",
+    "custom/mako",
+    "custom/separator3",
+    "idle_inhibitor",
+    "custom/separator3",
+    "network",
+    "custom/separator3",
+    //"pulseaudio",
+    //"custom/separator3",
+    "memory",
+    "custom/separator3",
+    "cpu",
+    "custom/separator2"
+  ],
+  "niri/workspaces": {
+    "disable-scroll": true,
+    //"all-outputs": true,
+    "cursor": true,
+    "format": "{icon}",
+  "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": []
+    }
+},
+"custom/separator": {
+    "format": "[", 
+    "tooltip": false
+},
+"custom/separator2": {
+    "format": "]", 
+    "tooltip": false
+},
+"custom/separator3": {
+    "format": "󰿟", 
+    "tooltip": false
+},
+"cpu": {
+    "interval": 10,
+    "format": "cpu {usage:02}%",
+    "states": {
+        "warning": 50,
+        "critical": 80
+    }
+  },
+  "backlight": {
+        "device": "intel_backlight",
+        "rotate": 0,
+        "format": "bl {percent}%",
+        "tooltip-format": "🌕 {percent}%",
+            "format-icons": [
+      "󰃜",
+      "󰃝",
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ]
+   },
+   "memory": {
+    "interval": 2,
+    "format": "mem {percentage:02}%",
+    "on-click": "omarchy-launch-or-focus-tui btop",
+       "states": {
+        "warning": 50,
+        "critical": 80
+    }
+  },
+
+  "custom/clock": {
+    "exec": "date +'%H:%M - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
+    "interval": 60,
+    "tooltip": false,
+  },
+  "network": {
+    "format-icons": [
+      "󰤯",
+      "󰤟",
+      "󰤢",
+      "󰤥",
+      "󰤨"
+    ],
+    "format": "{icon}",
+    "format-wifi": "net <span weight='900' color='#cba6f7'>{signalStrength}%</span>",
+    "format-ethernet": "net <span weight='900' color='#cba6f7'>on</span>",
+    "format-disconnected": "net <span weight='900' color='#cba6f7'>off 󰤮 / 󰈀 </span>",
+    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣ {bandwidthDownBytes} / ⇡ {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "⇣ {bandwidthDownBytes} / ⇡ {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "spacing": 1,
+  },
+  "battery": {
+    "format": "bat {capacity}%",
+    "format-discharging": "bat {capacity}%",
+    "format-charging": "bat {capacity}% ",
+    "format-plugged": "bat_p {capacity}%",
+    "format-icons": {
+      "charging": [
+        "󰢜",
+        "󰂆",
+        "󰂇",
+        "󰂈",
+        "󰢝",
+        "󰂉",
+        "󰢞",
+        "󰂊",
+        "󰂋",
+        "󰂅"
+      ],
+      "default": [
+        "󰁺",
+        "󰁻",
+        "󰁼",
+        "󰁽",
+        "󰁾",
+        "󰁿",
+        "󰂀",
+        "󰂁",
+        "󰂂",
+        "󰁹"
+      ]
+    },
+    "format-full": "bat_f {capacity}%",
+    "tooltip-format-discharging": "{timeTo}",
+    "tooltip-format-charging": "{timeTo}",
+    "interval": 5,
+    "on-click": "omarchy-menu power",
+    "on-click-right": "notify-send -u low \"$(omarchy-battery-status)\"",
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },
+ "bluetooth": {
+  "justify": "center",
+    "format": "bt <span weight='900' color='#cba6f7'>{status}</span> {num_connections}",
+    "format-disabled": "bt <span weight='900' color='#cba6f7'>{status}</span>",
+    "format-connected": "bt <span weight='900' color='#cba6f7'>{status}</span> {num_connections}",
+    "tooltip-format": "Devices connected: {num_connections}",
+    "on-click": "omarchy-launch-bluetooth"
+  },
+  "pulseaudio": {
+    "justify": "center",
+    "format": "vol {volume}%",
+    "on-click": "omarchy-launch-audio",
+    "on-click-right": "pamixer -t",
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 5,
+    "format-muted": "vol <span weight='900' color='#cba6f7'>muted</span>",
+    "format-icons": {
+      "headphone": "",
+      "default": ["", "", ""]
+    },
+    "states": {
+      "warning": 50,
+      "critical": 10
+    }
+  },
+ "mpris": {
+    "format": "<span color='#5b6078'>[</span> > {dynamic} <span color='#5b6078'>]</span>",
+    "format-paused": "<span color='#5b6078'>[</span> <span color='#a5adcb'>* {dynamic}</span> <span color='#5b6078'>]</span>",
+    "title-len": 20,
+    "dynamic-order": ["artist", "title"],
+    "tooltip-format": "{player} ({status}):\n{artist} - {title}", 
+    "ignored-players": ["firefox", "chromium", "brave"]
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "deactivated": "idle <span weight='900' color='#cba6f7'>on</span>",
+      "activated": "idle <span weight='900' color='#ed8796'>off</span>"
+    }
+  },
+  "custom/mako": {
+    "exec": "if makoctl mode | grep -q 'do-not-disturb'; then echo '{\"text\":\"notify <span weight=\\\"900\\\" color=\\\"#ed8796\\\">off</span>\"}'; else echo '{\"text\":\"notify <span weight=\\\"900\\\" color=\\\"#cba6f7\\\">on</span>\"}'; fi",
+    "return-type": "json",
+    "on-click": "makoctl mode -t do-not-disturb && pkill -RTMIN+8 waybar",
+    "signal": 8
+  },
+  "custom/updatespacman": {
+    "format": "{}{icon}",
+    "return-type": "json",
+    "format-icons": {
+      "has-updates": " 󰏖",
+      "updated": ""
+    },
+    "exec-if": "which waybar-module-pacman-updates",
+    "exec": "waybar-module-pacman-updates --no-zero-output"
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 4
+  },
+  
+}
